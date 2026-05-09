@@ -36,21 +36,7 @@ public class MKVBitAnalysis {
             int blockSize
     ) throws IOException {
 
-        byte[] data = Files.readAllBytes(Paths.get(filePath));
-
-        // Convert bytes to bit string
-        StringBuilder bits = new StringBuilder();
-
-        for (byte b : data) {
-
-            bits.append(
-                    String.format("%8s",
-                            Integer.toBinaryString(b & 0xFF))
-                            .replace(' ', '0')
-            );
-        }
-
-        String bitString = bits.toString();
+        String bitString = readFileAsBitString(filePath);
 
         // Count block frequencies
         Map<String, Integer> frequencies = new HashMap<>();
@@ -159,4 +145,22 @@ public class MKVBitAnalysis {
             }
         }
     }
+
+    /**
+     * Coverts file into string.
+     */
+    public static String readFileAsBitString(String filePath) throws IOException {
+    
+    byte[] data = Files.readAllBytes(Paths.get(filePath));
+    StringBuilder bits = new StringBuilder();
+
+    for (byte b : data) {
+        bits.append(
+                String.format("%8s", Integer.toBinaryString(b & 0xFF))
+                        .replace(' ', '0')
+        );
+    }
+
+    return bits.toString();
+}
 }
